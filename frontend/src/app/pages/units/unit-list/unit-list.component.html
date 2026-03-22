@@ -1,0 +1,47 @@
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Units</h1>
+            <p class="text-sm text-gray-500">Manage measurement units</p>
+        </div>
+        <a routerLink="/units/new"
+            class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Add Unit
+        </a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50 text-gray-700 uppercase text-xs">
+                <tr>
+                    <th class="px-6 py-4 font-semibold text-left">Name</th>
+                    <th class="px-6 py-4 font-semibold text-left">Symbol</th>
+                    <th class="px-6 py-4 font-semibold text-left">Type</th>
+                    <th class="px-6 py-4 font-semibold text-left">Factor</th>
+                    <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                <tr *ngFor="let unit of units" class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4 font-medium text-gray-900">{{ unit.name }}</td>
+                    <td class="px-6 py-4 text-gray-500">{{ unit.symbol }}</td>
+                    <td class="px-6 py-4 capitalize text-gray-500">{{ unit.type }}</td>
+                    <td class="px-6 py-4 text-gray-500">{{ unit.conversion_factor }}</td>
+                    <td class="px-6 py-4 text-right space-x-2">
+                        <a [routerLink]="['/units', unit.id, 'edit']"
+                            class="text-indigo-600 hover:text-indigo-900 font-medium text-xs border border-indigo-200 px-2 py-1 rounded hover:bg-indigo-50 transition-colors">Edit</a>
+                        <button (click)="deleteUnit(unit.id!)"
+                            class="text-red-600 hover:text-red-900 font-medium text-xs border border-red-200 px-2 py-1 rounded hover:bg-red-50 transition-colors">Delete</button>
+                    </td>
+                </tr>
+                <tr *ngIf="units.length === 0 && !loading">
+                    <td colspan="5" class="px-6 py-12 text-center text-gray-400">No units found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

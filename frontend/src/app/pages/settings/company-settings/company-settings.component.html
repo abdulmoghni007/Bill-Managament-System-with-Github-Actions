@@ -1,0 +1,72 @@
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Company Settings</h1>
+            <p class="text-sm text-gray-500 mt-1">Manage your invoice preferences and company details</p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-lg font-medium text-gray-900">Invoice Configuration</h3>
+            <p class="text-sm text-gray-500">Customize how your invoices are generated.</p>
+        </div>
+
+        <form [formGroup]="settingsForm" (ngSubmit)="onSubmit()" class="p-6 space-y-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Invoice Prefix -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Invoice Prefix</label>
+                    <p class="text-xs text-gray-500 mb-2">Appears before the number (e.g. INV-001)</p>
+                    <input type="text" formControlName="invoice_prefix" placeholder="INV"
+                        class="mt-1 block w-full px-4 py-2 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border">
+                    <div *ngIf="settingsForm.get('invoice_prefix')?.invalid" class="text-xs text-red-600 mt-1">Max 10
+                        chars</div>
+                </div>
+
+                <!-- Starting Number -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Starting Number</label>
+                    <p class="text-xs text-gray-500 mb-2">Next invoice will start from here (if higher than current)</p>
+                    <input type="number" formControlName="invoice_starting_number" min="1"
+                        class="mt-1 block w-full px-4 py-2 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border">
+                </div>
+
+                <!-- GST Number -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">GST Number</label>
+                    <input type="text" formControlName="gst_number" placeholder="Your GSTIN"
+                        class="mt-1 block w-full px-4 py-2 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border">
+                </div>
+
+                <!-- Logo URL (Optional) -->
+                <!-- Future: File Upload -->
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-gray-100">
+                <!-- Terms & Conditions -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Terms & Conditions</label>
+                    <textarea formControlName="terms_and_conditions" rows="3"
+                        placeholder="e.g. Goods once sold will not be taken back."
+                        class="mt-1 block w-full px-4 py-2 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border"></textarea>
+                </div>
+
+                <!-- Footer Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Footer Notes</label>
+                    <textarea formControlName="footer_notes" rows="2" placeholder="e.g. Thank you for your business!"
+                        class="mt-1 block w-full px-4 py-2 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border"></textarea>
+                </div>
+            </div>
+
+            <div class="pt-6 flex justify-end">
+                <button type="submit" [disabled]="settingsForm.invalid || isLoading"
+                    class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm">
+                    {{ isLoading ? 'Saving...' : 'Save Settings' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Due Invoices</h1>
+            <p class="text-sm text-gray-500 mt-1">Manage outstanding payments and settlements</p>
+        </div>
+        <button (click)="loadDueInvoices()"
+            class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Refresh
+        </button>
+    </div>
+
+    <!-- AG Grid Card -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col h-[600px]">
+        <!-- Search Bar -->
+        <div class="p-4 border-b border-gray-200 bg-gray-50">
+            <input type="text" [(ngModel)]="searchText" (input)="onSearch()"
+                class="w-full max-w-sm px-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="Search due invoices...">
+        </div>
+
+        <!-- Grid -->
+        <ag-grid-angular class="ag-theme-quartz flex-1" [rowData]="rowData" [columnDefs]="colDefs"
+            [defaultColDef]="defaultColDef" [context]="context" [pagination]="true" [paginationPageSize]="15"
+            [paginationPageSizeSelector]="[15, 20, 50, 100]" (gridReady)="onGridReady($event)">
+        </ag-grid-angular>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /auth/login
+Disallow: /dashboard
+Disallow: /invoices
+Disallow: /products
+Disallow: /reports
+Disallow: /users
+Disallow: /settings
+Disallow: /api/
+
+Sitemap: https://erp.afislabs.store/sitemap.xml

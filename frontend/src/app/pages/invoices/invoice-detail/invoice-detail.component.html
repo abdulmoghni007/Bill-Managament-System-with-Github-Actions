@@ -1,0 +1,156 @@
+<div *ngIf="invoice" class="max-w-4xl mx-auto space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Invoice #{{ invoice.invoice_number || invoice.id }}</h1>
+            <p class="text-sm text-gray-500">{{ invoice.created_at | date:'medium' }}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium capitalize" [ngClass]="{
+                    'bg-green-100 text-green-800': invoice.status === 'paid', 
+                    'bg-red-100 text-red-800': invoice.status === 'cancelled',
+                    'bg-yellow-100 text-yellow-800': invoice.status === 'partial',
+                    'bg-orange-100 text-orange-800': invoice.status === 'unpaid'
+                }">
+                {{ invoice.status }}
+            </span>
+            <button (click)="printInvoice()"
+                class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-2 whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                Print / Export
+            </button>
+        </div>
+    </div>
+
+    <!-- Print Header (Company Info) -->
+    <div class="hidden print:block mb-8 border-b border-gray-200 pb-6">
+        <div class="flex justify-between items-start">
+            <div>
+                <!-- Optional Logo -->
+                <!-- Optional Logo -->
+                <img [src]="invoice.company?.logo || '/logo.png'" class="h-16 mb-4 object-contain">
+                <h1 class="text-3xl font-bold text-gray-900">{{ invoice.company?.name || 'Company Name' }}</h1>
+                <p class="text-gray-500 mt-1 whitespace-pre-line">{{ invoice.company?.address }}</p>
+                <p class="text-gray-500">Phone: {{ invoice.company?.phone }}</p>
+                <p class="text-gray-500" *ngIf="invoice.company?.gst_number">GSTIN: {{ invoice.company?.gst_number }}
+                </p>
+            </div>
+            <div class="text-right">
+                <h2 class="text-2xl font-bold text-indigo-600">TAX INVOICE</h2>
+                <p class="text-gray-500 mt-1">#{{ invoice.invoice_number || invoice.id }}</p>
+                <p class="text-gray-500">Date: {{ invoice.created_at | date:'mediumDate' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <h3 class="text-gray-500 text-sm font-medium uppercase tracking-wider mb-4">Customer Info</h3>
+            <div class="space-y-2">
+                <p><span class="font-medium">Name:</span> {{ invoice.customer_name }}</p>
+                <p><span class="font-medium">Phone:</span> {{ invoice.customer_phone }}</p>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <h3 class="text-gray-500 text-sm font-medium uppercase tracking-wider mb-4">Payment Info</h3>
+            <div class="space-y-2">
+                <p><span class="font-medium">Subtotal:</span> {{ invoice.total_amount | currency:'INR':'symbol' }}</p>
+                <p class="text-red-500" *ngIf="invoice.discount > 0"><span class="font-medium">Discount:</span> -{{
+                    invoice.discount | currency:'INR':'symbol' }}</p>
+                <p class="text-xl font-bold mt-2 pt-2 border-t border-gray-100">Total: {{ invoice.final_amount |
+                    currency:'INR':'symbol' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items Table -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Price</th>
+                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Qty</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Total</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                <tr *ngFor="let item of invoice.items">
+                    <td class="px-6 py-4">
+                        <div class="text-sm font-medium text-gray-900">{{ item.product?.name || 'Deleted Product' }}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right text-sm text-gray-500">{{ item.price | currency:'INR':'symbol' }}
+                    </td>
+                    <td class="px-6 py-4 text-center text-sm text-gray-900">
+                        {{ item.quantity }} {{ item.unit?.symbol || 'pcs' }}
+                        <div *ngIf="item.returned_quantity > 0" class="text-xs text-red-500 font-medium">
+                            ({{ item.returned_quantity }} {{ item.unit?.symbol || 'pcs' }} Returned)
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right text-sm font-medium text-gray-900">{{ item.total |
+                        currency:'INR':'symbol' }}</td>
+                    <td class="px-6 py-4 text-right text-sm font-medium">
+                        <button *ngIf="invoice.status === 'paid' && item.quantity > (item.returned_quantity || 0)"
+                            (click)="returnItem(item)"
+                            class="text-orange-600 hover:text-orange-900 text-xs border border-orange-200 px-2 py-1 rounded hover:bg-orange-50 transition-colors">
+                            Return Item
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Terms and Footer -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 border-t border-gray-200 pt-6 break-inside-avoid">
+        <div *ngIf="invoice.company?.terms_and_conditions">
+            <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Terms & Conditions</h3>
+            <p class="text-xs text-gray-600 whitespace-pre-line leading-relaxed">{{ invoice.company.terms_and_conditions
+                }}</p>
+        </div>
+        <!-- Note Removed as per request -->
+    </div>
+
+    <!-- Signature Area -->
+    <div class="mt-12 flex justify-end print:mt-16 break-inside-avoid">
+        <div class="text-center">
+            <p class="text-sm font-bold text-gray-900 mb-12">For {{ invoice.company?.name }}</p>
+            <p class="text-xs text-gray-500 pt-2 border-t border-gray-300 w-48 mx-auto">Authorized Signatory</p>
+            <p class="text-sm text-gray-900 font-medium mt-1" *ngIf="invoice.user">{{ invoice.user.name }}</p>
+        </div>
+    </div>
+
+    <!-- Payment History -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mt-6 no-print"
+        *ngIf="invoice.payments && invoice.payments.length > 0">
+        <h3 class="text-gray-500 text-sm font-medium uppercase tracking-wider mb-4">Payment History</h3>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Method</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Reference</th>
+                        <th class="px-3 py-2 text-right text-xs font-medium text-gray-500 uppercase">Amount</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    <tr *ngFor="let payment of invoice.payments">
+                        <td class="px-3 py-2 text-sm text-gray-900">{{ payment.payment_date | date:'medium' }}</td>
+                        <td class="px-3 py-2 text-sm text-gray-900 capitalize">{{ payment.payment_method }}</td>
+                        <td class="px-3 py-2 text-sm text-gray-500">{{ payment.transaction_reference || '-' }}</td>
+                        <td class="px-3 py-2 text-right text-sm font-medium text-green-600">{{ payment.amount |
+                            currency:'INR':'symbol' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

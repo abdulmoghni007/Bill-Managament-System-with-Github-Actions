@@ -1,0 +1,50 @@
+<div class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <h2 class="text-xl font-bold text-gray-900 mb-6">{{ isEditMode ? 'Edit Unit' : 'Add Unit' }}</h2>
+
+    <form [formGroup]="unitForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Unit Name</label>
+            <input type="text" formControlName="name" placeholder="e.g. Kilogram"
+                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Symbol</label>
+            <input type="text" formControlName="symbol" placeholder="e.g. kg"
+                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm h-10 px-3 border">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Type</label>
+            <select formControlName="type"
+                class="mt-1 block w-full border-gray-300 bg-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm h-10 px-3 border">
+                <option value="weight">Weight</option>
+                <option value="volume">Volume</option>
+                <option value="length">Length</option>
+                <option value="piece">Piece</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Conversion Factor (Relative to Base)</label>
+            <p class="text-xs text-gray-500 mb-1">E.g., 1 kg = 1.0, 1 g = 0.001</p>
+            <input type="number" step="0.0001" formControlName="conversion_factor"
+                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm h-10 px-3 border">
+        </div>
+
+        <div class="flex items-center">
+            <input type="checkbox" formControlName="is_base" id="is_base"
+                class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+            <label for="is_base" class="ml-2 block text-sm text-gray-900">Is Base Unit?</label>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4">
+            <a routerLink="/units"
+                class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</a>
+            <button type="submit" [disabled]="unitForm.invalid || isSubmitting"
+                class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50">
+                {{ isSubmitting ? 'Saving...' : 'Save Unit' }}
+            </button>
+        </div>
+    </form>
+</div>

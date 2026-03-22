@@ -1,0 +1,232 @@
+<div class="flex h-screen bg-slate-50 font-sans text-slate-900 overflow-hidden">
+
+    <!-- Sidebar (Glassmorphism) -->
+    <aside class="w-72 glass-dark text-white flex flex-col transition-all duration-300 z-50 md:z-20 md:translate-x-0"
+        [class.-translate-x-full]="isSidebarClosed" [class.fixed]="isMobile" [class.inset-y-0]="isMobile"
+        [class.left-0]="isMobile">
+
+        <!-- Logo Area -->
+        <div
+            class="h-20 flex items-center px-8 border-b border-white/10 bg-gradient-to-r from-emerald-600/20 to-transparent">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 flex items-center justify-center">
+                    <img src="/logo.png" alt="Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <span
+                        class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-emerald-200">
+                        AFIS ERP
+                    </span>
+                    <p class="text-[10px] text-emerald-300 uppercase tracking-widest font-semibold">Enterprise</p>
+                </div>
+            </div>
+
+            <button class="md:hidden ml-auto text-gray-400 hover:text-white" (click)="toggleSidebar()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+            <a [routerLink]="['/dashboard']"
+                routerLinkActive="bg-indigo-600 shadow-lg shadow-indigo-900/50 text-white relative overflow-hidden"
+                [routerLinkActiveOptions]="{exact: true}"
+                class="relative flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 group-hover:scale-110 transition-transform duration-300" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+                <span class="font-medium tracking-wide">Dashboard</span>
+            </a>
+
+            <!-- Sales Group -->
+            <div class="px-4 py-3 mt-6 mb-2 text-xs font-bold text-indigo-400 uppercase tracking-widest">Sales
+                Operations</div>
+
+            <a [routerLink]="['/invoices']" routerLinkActive="bg-indigo-600 shadow-lg shadow-indigo-900/50 text-white"
+                class="flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 group-hover:scale-110 transition-transform duration-300" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span class="font-medium tracking-wide">Invoices (POS)</span>
+            </a>
+
+            <a [routerLink]="['/invoices/due']"
+                routerLinkActive="bg-indigo-600 shadow-lg shadow-indigo-900/50 text-white"
+                class="flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 group-hover:scale-110 transition-transform duration-300" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-medium tracking-wide">Due List</span>
+            </a>
+
+            <a [routerLink]="['/reports/sales']"
+                routerLinkActive="bg-indigo-600 shadow-lg shadow-indigo-900/50 text-white"
+                class="flex items-center gap-3 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 group-hover:scale-110 transition-transform duration-300" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span class="font-medium tracking-wide">Sales Reports</span>
+            </a>
+
+            <!-- Management Group -->
+            <div class="px-4 py-3 mt-6 mb-2 text-xs font-bold text-indigo-400 uppercase tracking-widest">Management
+            </div>
+
+            <a [routerLink]="['/users']" routerLinkActive="bg-white/10 text-white border-l-4 border-indigo-500"
+                class="flex items-center gap-3 px-4 py-3 rounded-r-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group"
+                *ngIf="canManageUsers">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-indigo-400 transition-colors"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span class="font-medium">User Access</span>
+            </a>
+
+            <a routerLink="/companies" routerLinkActive="bg-white/10 text-white border-l-4 border-indigo-500"
+                class="flex items-center gap-3 px-4 py-3 rounded-r-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group"
+                *ngIf="isSuperAdmin">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-indigo-400 transition-colors"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <span class="font-medium">Companies</span>
+            </a>
+
+            <a routerLink="/settings/company" routerLinkActive="bg-white/10 text-white border-l-4 border-indigo-500"
+                class="flex items-center gap-3 px-4 py-3 rounded-r-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-indigo-400 transition-colors"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="font-medium">Settings</span>
+            </a>
+
+            <!-- Inventory Group -->
+            <div class="px-4 py-3 mt-6 mb-2 text-xs font-bold text-indigo-400 uppercase tracking-widest">Inventory
+                Control</div>
+
+            <a routerLink="/categories" routerLinkActive="bg-white/10 text-white border-l-4 border-indigo-500"
+                class="flex items-center gap-3 px-4 py-3 rounded-r-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-indigo-400 transition-colors"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                </svg>
+                <span class="font-medium">Categories</span>
+            </a>
+
+            <a routerLink="/products" routerLinkActive="bg-white/10 text-white border-l-4 border-indigo-500"
+                class="flex items-center gap-3 px-4 py-3 rounded-r-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-indigo-400 transition-colors"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                <span class="font-medium">Products</span>
+            </a>
+
+            <a routerLink="/units" routerLinkActive="bg-white/10 text-white border-l-4 border-indigo-500"
+                class="flex items-center gap-3 px-4 py-3 rounded-r-xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group"
+                *ngIf="isSuperAdmin">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:text-indigo-400 transition-colors"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                </svg>
+                <span class="font-medium">Units</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-white/10">
+            <div
+                class="flex items-center gap-3 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/5 hover:bg-white/10 transition-colors cursor-pointer">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-teal-400 to-indigo-500 p-[2px]">
+                    <div
+                        class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-xs font-bold text-white">
+                        {{ currentUser?.name?.substring(0, 2).toUpperCase() || 'U' }}</div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white truncate">{{ currentUser?.name || 'User' }}</p>
+                    <p class="text-xs text-indigo-300 truncate">{{ currentUser?.email || 'No email' }}</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-50 relative">
+        <!-- Top Header (Glass) -->
+        <header class="glass sticky top-0 z-30 h-20 flex items-center justify-between px-8 transition-all">
+            <button class="md:hidden text-slate-500 hover:text-indigo-600 transition-colors" (click)="toggleSidebar()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+            </button>
+
+            <div class="flex items-center gap-6 ml-auto">
+                <div class="relative group" *ngIf="isSuperAdmin">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-200">
+                    </div>
+                    <select [(ngModel)]="selectedCompanyId" (change)="onCompanySelect(selectedCompanyId)"
+                        class="relative bg-white border-0 text-slate-700 text-sm font-medium rounded-lg ring-1 ring-slate-200 focus:ring-2 focus:ring-indigo-500 block w-64 p-2.5 shadow-sm cursor-pointer hover:bg-slate-50 transition-colors">
+                        <option [ngValue]="null" disabled>Select Organization</option>
+                        <option *ngFor="let company of companies" [ngValue]="company.id">{{ company.name }}</option>
+                    </select>
+                </div>
+
+                <div class="h-8 w-px bg-slate-200 mx-2"></div>
+
+                <span
+                    class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-bold border border-indigo-100">v2.0</span>
+
+                <button (click)="logout()"
+                    class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all transform hover:rotate-90"
+                    title="Logout">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="flex-1 overflow-y-auto p-6 bg-gray-50 relative">
+            <router-outlet></router-outlet>
+
+            <footer class="mt-10 py-6 text-center">
+                <p class="text-sm text-slate-500 flex items-center justify-center gap-1">
+                    Made by <span class="font-semibold text-indigo-600">Abdul Moghni</span> With <span
+                        class="text-red-500 animate-pulse text-lg">♥</span>
+                </p>
+            </footer>
+        </main>
+    </div>
+</div>
+
+<!-- Mobile Overlay -->
+<div *ngIf="isMobile && !isSidebarClosed" class="fixed inset-0 bg-black/50 z-40 md:hidden" (click)="toggleSidebar()">
+</div>

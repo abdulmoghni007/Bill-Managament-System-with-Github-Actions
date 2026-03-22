@@ -1,0 +1,36 @@
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Invoices</h1>
+            <p class="text-sm text-gray-500">View and manage customer bills</p>
+        </div>
+        <a routerLink="/invoices/new"
+            class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm w-full sm:w-auto">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            New Invoice
+        </a>
+    </div>
+
+    <!-- AG Grid Card -->
+    <div
+        class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col h-[70vh] min-h-[400px]">
+        <!-- Search Bar -->
+        <div class="p-4 border-b border-gray-200 bg-gray-50">
+            <div class="relative w-full max-w-sm">
+                <input type="text" [(ngModel)]="searchText" (input)="onSearch()"
+                    class="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Search anything...">
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <ag-grid-angular class="ag-theme-quartz flex-1" [rowData]="rowData" [columnDefs]="colDefs"
+            [defaultColDef]="defaultColDef" [context]="context" [pagination]="true" [paginationPageSize]="15"
+            [paginationPageSizeSelector]="[15, 20, 50, 100]" (gridReady)="onGridReady($event)">
+        </ag-grid-angular>
+    </div>
+</div>

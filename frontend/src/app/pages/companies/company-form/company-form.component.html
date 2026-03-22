@@ -1,0 +1,68 @@
+<div class="max-w-2xl mx-auto">
+    <div class="flex items-center gap-4 mb-6">
+        <a routerLink="/companies" class="text-gray-500 hover:text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+        </a>
+        <h1 class="text-2xl font-bold text-gray-900">{{ isEditMode ? 'Edit Company' : 'New Company' }}</h1>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+        <form [formGroup]="companyForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+            <!-- Name -->
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Company Name</label>
+                <input type="text" id="name" formControlName="name"
+                    class="mt-1 block w-full px-4 py-3 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border"
+                    [class.border-red-300]="companyForm.get('name')?.invalid && companyForm.get('name')?.touched"
+                    placeholder="e.g. Acme Corp">
+                <p *ngIf="companyForm.get('name')?.hasError('required') && companyForm.get('name')?.touched"
+                    class="mt-1 text-sm text-red-600">Name is required</p>
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                <input type="email" id="email" formControlName="email"
+                    class="mt-1 block w-full px-4 py-3 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border"
+                    placeholder="contact@acme.com">
+                <p *ngIf="companyForm.get('email')?.hasError('required') && companyForm.get('email')?.touched"
+                    class="mt-1 text-sm text-red-600">Email is required</p>
+                <p *ngIf="companyForm.get('email')?.hasError('email') && companyForm.get('email')?.touched"
+                    class="mt-1 text-sm text-red-600">Please enter a valid email</p>
+            </div>
+
+            <!-- Phone -->
+            <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number (Optional)</label>
+                <input type="tel" id="phone" formControlName="phone"
+                    class="mt-1 block w-full px-4 py-3 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border"
+                    placeholder="+1 (555) 000-0000">
+            </div>
+
+            <!-- Address -->
+            <div>
+                <label for="address" class="block text-sm font-medium text-gray-700">Address (Optional)</label>
+                <textarea id="address" formControlName="address" rows="3"
+                    class="mt-1 block w-full px-4 py-3 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 border"
+                    placeholder="123 Business St, City, Country"></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="pt-6 flex items-center justify-end gap-4 border-t border-gray-100">
+                <a routerLink="/companies"
+                    class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">Cancel</a>
+                <button type="submit" [disabled]="companyForm.invalid || isLoading"
+                    class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all">
+                    {{ isLoading ? 'Saving...' : 'Save Company' }}
+                </button>
+            </div>
+
+            <p *ngIf="errorMessage" class="text-sm text-red-600 text-center">{{ errorMessage }}</p>
+
+        </form>
+    </div>
+</div>

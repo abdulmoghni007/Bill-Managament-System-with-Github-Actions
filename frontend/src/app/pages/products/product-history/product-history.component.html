@@ -1,0 +1,66 @@
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Product History</h1>
+            <p class="text-sm text-gray-500">Audit trail for stock movements</p>
+        </div>
+        <button routerLink="/products"
+            class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 text-gray-700">
+            Back to Products
+        </button>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200" *ngIf="product">
+        <h2 class="text-lg font-semibold text-gray-900 mb-2">{{ product.name }}</h2>
+        <div class="flex gap-8 text-sm">
+            <div>
+                <span class="text-gray-500">Current Stock:</span>
+                <span class="ml-2 font-bold text-gray-900">{{ product.quantity }}</span>
+            </div>
+            <div>
+                <span class="text-gray-500">Price:</span>
+                <span class="ml-2 font-bold text-gray-900">₹{{ product.price }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logs Table -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <table class="w-full text-left text-sm text-gray-500">
+            <thead class="bg-gray-50 text-gray-700 uppercase text-xs">
+                <tr>
+                    <th class="px-6 py-4 font-semibold">Date</th>
+                    <th class="px-6 py-4 font-semibold">User</th>
+                    <th class="px-6 py-4 font-semibold">Type</th>
+                    <th class="px-6 py-4 font-semibold">Quantity</th>
+                    <th class="px-6 py-4 font-semibold">Reason</th>
+                    <th class="px-6 py-4 font-semibold">Notes</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                <tr *ngFor="let log of logs" class="hover:bg-gray-50">
+                    <td class="px-6 py-4">{{ log.created_at | date:'medium' }}</td>
+                    <td class="px-6 py-4 font-medium text-gray-900">{{ log.user?.name }}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium"
+                            [ngClass]="{'bg-green-100 text-green-800': log.type === 'in', 'bg-red-100 text-red-800': log.type === 'out'}">
+                            {{ log.type | uppercase }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 font-medium"
+                        [ngClass]="{'text-green-600': log.type === 'in', 'text-red-600': log.type === 'out'}">
+                        {{ log.type === 'in' ? '+' : '-' }}{{ log.quantity }}
+                    </td>
+                    <td class="px-6 py-4 capitalize">{{ log.reason }}</td>
+                    <td class="px-6 py-4 text-gray-400 italic">{{ log.notes || '-' }}</td>
+                </tr>
+                <tr *ngIf="logs.length === 0">
+                    <td colspan="6" class="px-6 py-12 text-center text-gray-400">
+                        No history found for this product.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
